@@ -1,0 +1,14 @@
+{
+  "name": "BELLESAVON - Rețete & Inventar",
+  "short_name": "BELLESAVON",
+  "description": "Gestionare rețete, inventar și costuri pentru săpunuri și șampoane naturale",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F0E8",
+  "theme_color": "#2E2A26",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

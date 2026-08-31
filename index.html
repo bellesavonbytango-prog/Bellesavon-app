@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BELLESAVON</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2E2A26">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#F5F0E8; --ink:#2E2A26; --card:#FFFFFF; --line:#E4DACB;
+    --green:#3C7A4F; --green-bg:#E7F2E7; --orange:#B4691E; --orange-bg:#F7E9D7;
+    --red:#B00020; --muted:#8A8074; --accent:#2E2A26;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-tap-highlight-color:transparent;}
+  #app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  header{padding:14px 16px 10px;position:sticky;top:0;background:var(--bg);z-index:5;
+    border-bottom:1px solid var(--line);}
+  header h1{margin:0;font-size:19px;letter-spacing:.5px;}
+  header .sub{font-size:12px;color:var(--muted);margin-top:2px;}
+  main{flex:1;padding:10px 12px 90px;overflow-y:auto;}
+  nav.tabbar{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;
+    display:flex;background:var(--card);border-top:1px solid var(--line);
+    box-shadow:0 -2px 10px rgba(0,0,0,.05);}
+  nav.tabbar button{flex:1;border:none;background:none;padding:9px 2px 7px;
+    font-size:10.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;}
+  nav.tabbar button.active{color:var(--ink);font-weight:600;}
+  nav.tabbar button .ic{font-size:19px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px;margin-bottom:10px;}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .row + .row{margin-top:6px;}
+  .muted{color:var(--muted);font-size:12px;}
+  .low-stock{color:var(--red);}
+  .badge{font-size:10px;padding:2px 7px;border-radius:20px;background:#EEE;color:#555;}
+  .badge.ulei{background:#E4E9F5;color:#33456B;}
+  .badge.acid{background:#F5E4E4;color:#7A3333;}
+  .badge.alcalin{background:#F5EEE4;color:#7A5A33;}
+  .badge.aditiv{background:#EAF5E4;color:#4B7A33;}
+  h2.section{font-size:15px;margin:14px 0 8px;}
+  input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);
+    border-radius:8px;font-size:14px;background:#fff;color:var(--ink);}
+  label{font-size:12px;color:var(--muted);display:block;margin:8px 0 3px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  button.btn{border:none;border-radius:9px;padding:11px 14px;font-size:14px;
+    font-weight:600;background:var(--ink);color:#fff;width:100%;}
+  button.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  button.btn.danger{background:#fff;color:var(--red);border:1px solid #F0C7CC;}
+  button.btn.small{padding:7px 10px;font-size:12px;width:auto;}
+  .fab{position:fixed;right:calc(50% - 260px + 16px);bottom:74px;width:52px;height:52px;
+    border-radius:50%;background:var(--ink);color:#fff;font-size:26px;border:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6;}
+  @media (max-width:560px){ .fab{right:16px;} }
+  .list-item{padding:10px 4px;border-bottom:1px solid var(--line);}
+  .list-item:last-child{border-bottom:none;}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px;}
+  .calc-box{background:var(--green-bg);border-radius:10px;padding:10px 12px;margin-top:10px;}
+  .calc-box .line{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;}
+  .calc-box .line.total{font-weight:700;border-top:1px dashed #bcd6c3;margin-top:4px;padding-top:6px;}
+  .topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .backbtn{font-size:13px;color:var(--muted);background:none;border:none;padding:4px 0;}
+  .search{margin-bottom:10px;}
+  .ing-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;
+    border-bottom:1px solid var(--line);font-size:13px;}
+  .ing-row:last-child{border-bottom:none;}
+  .del-x{color:var(--red);background:none;border:none;font-size:16px;padding:0 6px;}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;
+    z-index:20;opacity:0;transition:opacity .25s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;
+    align-items:flex-end;z-index:15;}
+  .modal{background:#fff;border-radius:16px 16px 0 0;padding:16px;width:100%;
+    max-width:520px;margin:0 auto;max-height:88vh;overflow-y:auto;}
+  .modal h3{margin:0 0 10px;}
+  .warn{font-size:11px;color:var(--muted);background:#FBF6EC;border:1px solid #ECDFC0;
+    border-radius:8px;padding:8px 10px;margin-top:8px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>BELLESAVON</h1>
+    <div class="sub">Rețete, inventar &amp; costuri</div>
+  </header>
+  <main id="main"></main>
+  <button class="fab" id="fab" style="display:none;">+</button>
+  <nav class="tabbar">
+    <button data-tab="materiale" class="active"><span class="ic">🧴</span>Materiale</button>
+    <button data-tab="retete"><span class="ic">🧮</span>Rețete</button>
+    <button data-tab="productie"><span class="ic">🏭</span>Producție</button>
+    <button data-tab="rapoarte"><span class="ic">📊</span>Rapoarte</button>
+    <button data-tab="sync"><span class="ic">🔄</span>Sync</button>
+  </nav>
+</div>
+<div id="toast" class="toast"></div>
+<div id="modal-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
